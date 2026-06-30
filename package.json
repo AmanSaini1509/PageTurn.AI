@@ -1,0 +1,39 @@
+{
+  "name": "perfect",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev:node": "nodemon src/server.js",
+    "dev:python": "cd ai_worker && .venv\\Scripts\\uvicorn app:app --reload --port 8000",
+    "dev:python:unix": "cd ai_worker && .venv/bin/uvicorn app:app --reload --port 8000",
+    "dev": "concurrently \"npm run dev:node\" \"npm run dev:python\"",
+    "dev:unix": "concurrently \"npm run dev:node\" \"npm run dev:python:unix\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^5.78.1",
+    "cloudinary": "^1.41.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "^8.2.0",
+    "ioredis": "^5.11.1",
+    "joi": "^18.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.0",
+    "morgan": "^1.11.0",
+    "multer": "^2.2.0",
+    "multer-storage-cloudinary": "^4.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.14"
+  }
+}
